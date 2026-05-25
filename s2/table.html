@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        thead {
+            background-color: #f4f4f4;
+        }
+
+        tfoot {
+            background-color: #fafafa;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>username</th>
+                <th>name</th>
+                <th>country</th>
+                <th>DOB</th>
+                <th>verifiedEmail</th>
+                <th>posts</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>jsmith92</td>
+                <td>Jane Smith</td>
+                <td>USA</td>
+                <td>1992-05-14</td>
+                <td>Y</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>amira_h</td>
+                <td>Amira</td>
+                <td>Egypt</td>
+                <td>1995-02-08</td>
+                <td>Y</td>
+                <td>7</td>
+            </tr>
+            <tr>
+                <td>e_schmidt</td>
+                <td>Erik Schmidt</td>
+                <td>Germany</td>
+                <td>1991-09-30</td>
+                <td>N</td>
+                <td>1</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th>SUM</th>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>13</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+
+</html>

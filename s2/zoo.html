@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML Textual Element Zoo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f5f3;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #78716c;
+      --border: #e5e5e3;
+      --accent: #2563eb;
+      --red: #dc2626;
+      --green: #15803d;
+      --purple: #7c3aed;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'Fira Code', 'SF Mono', ui-monospace, Consolas, monospace;
+    }
+
+    body {
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 56px 48px 96px;
+    }
+
+    /* ── Headings ── */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 3rem 0 0.75rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin: 2rem 0 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.4rem;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      margin: 1.25rem 0 0.3rem;
+    }
+
+    h5 {
+      font-size: 0.95rem;
+      margin: 1rem 0 0.25rem;
+      color: var(--muted);
+    }
+
+    h6 {
+      font-size: 0.875rem;
+      margin: 0.75rem 0 0.2rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    body>h1:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0.6rem 0;
+    }
+
+    /* ── HRs ── */
+    body>hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 56px 0;
+    }
+
+    hr:not(body > hr) {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* ── Inline code ── */
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: #f0effe;
+      color: var(--purple);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+    }
+
+    /* ── Code blocks ── */
+    pre {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      background: #1a1a2e;
+      color: #e2e8f0;
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.65;
+      margin: 0.75rem 0;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* ── Blockquote ── */
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 14px 20px;
+      border-left: 3px solid var(--accent);
+      background: #eff6ff;
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+    }
+
+    blockquote p {
+      margin: 0 0 0.2rem;
+    }
+
+    blockquote>footer {
+      font-style: normal;
+      font-size: 0.875em;
+      color: var(--muted);
+      margin-top: 8px;
+      /* prevent structural-element styles from applying here */
+      border: none !important;
+      padding: 0 !important;
+      background: none !important;
+      border-radius: 0 !important;
+      position: static !important;
+    }
+
+    blockquote>footer::before {
+      display: none !important;
+    }
+
+    /* ── kbd ── */
+    kbd {
+      font-family: var(--mono);
+      font-size: 0.78em;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #bdbdbd;
+      border-bottom-width: 3px;
+      border-radius: 5px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    /* ── samp ── */
+    samp {
+      font-family: var(--mono);
+      font-size: 0.875em;
+      color: var(--green);
+      background: #f0fdf4;
+      padding: 0.1em 0.4em;
+      border-radius: 3px;
+    }
+
+    /* ── var ── */
+    var {
+      font-family: Georgia, serif;
+      font-style: italic;
+      color: var(--purple);
+    }
+
+    /* ── abbr ── */
+    abbr[title] {
+      text-decoration: underline dotted;
+      text-decoration-color: var(--muted);
+      text-underline-offset: 3px;
+      cursor: help;
+    }
+
+    /* ── mark ── */
+    mark {
+      background: #fef08a;
+      color: inherit;
+      padding: 0.1em 0.2em;
+      border-radius: 2px;
+    }
+
+    /* ── del / ins ── */
+    del {
+      color: var(--red);
+    }
+
+    ins {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ── dfn ── */
+    dfn {
+      font-style: normal;
+      font-weight: 600;
+      border-bottom: 1.5px dotted var(--accent);
+    }
+
+    /* ── s / small / time ── */
+    s {
+      color: var(--muted);
+    }
+
+    small {
+      font-size: 0.8em;
+      color: var(--muted);
+    }
+
+    time {
+      color: var(--muted);
+      font-size: 0.9em;
+    }
+
+    /* ── hgroup ── */
+    hgroup {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 16px;
+      margin: 1.25rem 0;
+    }
+
+    hgroup>h2 {
+      margin: 0;
+    }
+
+    hgroup>p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.9em;
+    }
+
+    /* ── Lists ── */
+    ul,
+    ol {
+      padding-left: 1.5em;
+      margin: 0.4rem 0;
+    }
+
+    li {
+      margin: 0.2rem 0;
+    }
+
+    li>ul,
+    li>ol {
+      margin-top: 0.1rem;
+    }
+
+    /* ── dl ── */
+    dl {
+      margin: 0.75rem 0;
+    }
+
+    dt {
+      font-weight: 600;
+      margin-top: 0.6rem;
+    }
+
+    dt:first-child {
+      margin-top: 0;
+    }
+
+    dd {
+      margin-left: 1.5em;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* ── menu ── */
+    menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0;
+    }
+
+    menu>li {
+      margin: 0;
+    }
+
+    menu button {
+      font-family: var(--font);
+      font-size: 0.875rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 14px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    menu button:hover {
+      background: var(--bg);
+    }
+
+    /* ── figure ── */
+    figure {
+      margin: 1.25rem 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    figure>pre {
+      margin: 0;
+      border-radius: 5px;
+    }
+
+    figure>blockquote {
+      margin: 0;
+    }
+
+    figcaption {
+      font-size: 0.875em;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── details / summary ── */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin: 0.5rem 0;
+      overflow: hidden;
+    }
+
+    summary {
+      font-weight: 500;
+      cursor: pointer;
+      padding: 12px 16px 12px 36px;
+      position: relative;
+      list-style: none;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: '▶';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.58em;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+
+    details[open]>summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    details[open]>summary::before {
+      transform: translateY(-50%) rotate(90deg);
+    }
+
+    details>p,
+    details>ul,
+    details>ol {
+      padding: 14px 16px;
+      margin: 0;
+    }
+
+    /* ── dialog ── */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      background: var(--surface);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      margin: 0.75rem 0;
+    }
+
+    dialog>p {
+      margin: 0 0 10px;
+    }
+
+    dialog button {
+      font-family: var(--font);
+      font-size: 0.875rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    dialog button:hover {
+      background: #1d4ed8;
+    }
+
+    /* ── progress / meter ── */
+    progress,
+    meter {
+      height: 12px;
+      width: 200px;
+      vertical-align: middle;
+    }
+
+    /* ── Structural elements: labeled dashed boxes ── */
+    body>header,
+    body>nav,
+    body>main,
+    main>section,
+    main>article,
+    main>aside,
+    body>address,
+    body>footer {
+      position: relative;
+      border: 1.5px dashed;
+      border-radius: 8px;
+      padding: 32px 20px 16px;
+      margin: 1rem 0;
+    }
+
+    body>header::before,
+    body>nav::before,
+    body>main::before,
+    main>section::before,
+    main>article::before,
+    main>aside::before,
+    body>address::before,
+    body>footer::before {
+      position: absolute;
+      top: -11px;
+      left: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      padding: 1px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+
+    body>header {
+      border-color: #93c5fd;
+    }
+
+    body>header::before {
+      content: '<header>';
+      color: #2563eb;
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    body>nav {
+      border-color: #c4b5fd;
+    }
+
+    body>nav::before {
+      content: '<nav>';
+      color: #7c3aed;
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+    }
+
+    body>main {
+      border-color: #6ee7b7;
+    }
+
+    body>main::before {
+      content: '<main>';
+      color: #059669;
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    main>section {
+      border-color: #fcd34d;
+    }
+
+    main>section::before {
+      content: '<section>';
+      color: #b45309;
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    main>article {
+      border-color: #fca5a5;
+    }
+
+    main>article::before {
+      content: '<article>';
+      color: #dc2626;
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    main>aside {
+      border-color: #d1d5db;
+    }
+
+    main>aside::before {
+      content: '<aside>';
+      color: #6b7280;
+      background: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    body>address {
+      border-color: #f9a8d4;
+      font-style: normal;
+    }
+
+    body>address::before {
+      content: '<address>';
+      color: #be185d;
+      background: #fdf2f8;
+      border-color: #f9a8d4;
+    }
+
+    body>footer {
+      border-color: #93c5fd;
+    }
+
+    body>footer::before {
+      content: '<footer>';
+      color: #2563eb;
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    /* links inside structural elements */
+    body>nav a,
+    body>footer a,
+    body>address a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    body>nav a:hover,
+    body>footer a:hover,
+    body>address a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>HTML Textual Element Zoo</h1>
+
+
+  <!-- ============================================================
+       1. HEADINGS
+  ============================================================ -->
+  <h2>1. Headings</h2>
+
+  <!-- h1 -->
+  <h3>h1</h3>
+  <p>h1 is the top-level heading — one per page. The title of this document above is this page's h1.</p>
+
+  <!-- h2 – h6 -->
+  <h3>h2 – h6</h3>
+  <h2>h2 — Section heading</h2>
+  <h3>h3 — Subsection heading</h3>
+  <h4>h4 — Sub-subsection heading</h4>
+  <h5>h5 — Rarely used in practice</h5>
+  <h6>h6 — Lowest level heading</h6>
+
+  <!-- hgroup -->
+  <h3>hgroup</h3>
+  <hgroup>
+    <h2>hgroup — Groups a heading with a subtitle</h2>
+    <p>The p inside hgroup acts as the subtitle or tagline.</p>
+  </hgroup>
+
+  <hr>
+
+
+  <!-- ============================================================
+       2. BLOCK-LEVEL TEXT
+  ============================================================ -->
+  <h2>2. Block-Level Text</h2>
+
+  <!-- p -->
+  <h3>p</h3>
+  <p>p — A paragraph of prose. The most common block of text on the web.</p>
+  <p>Another paragraph. Each p starts on a new line with space above and below.</p>
+
+  <!-- pre -->
+  <h3>pre</h3>
+  <pre>pre — Preserves whitespace exactly as written.
+  Indentation is kept.
+    Deeper indentation too.
+      Useful for code and ASCII art.</pre>
+
+  <pre>def greet(name):
+    if name:
+        print("Hello,", name)
+    else:
+        print("Hello, world!")</pre>
+
+  <!-- blockquote -->
+  <h3>blockquote</h3>
+  <blockquote cite="https://en.wikiquote.org/wiki/Richard_Feynman">
+    <p>"The first principle is that you must not fool yourself — and you are the easiest person to fool."</p>
+    <footer>— Richard Feynman</footer>
+  </blockquote>
+
+  <blockquote cite="https://en.wikiquote.org/wiki/Alan_Turing">
+    <p>"We can only see a short distance ahead, but we can see plenty there that needs to be done."</p>
+    <footer>— Alan Turing</footer>
+  </blockquote>
+
+  <!-- hr -->
+  <h3>hr</h3>
+  <p>hr — A thematic break between sections of content.</p>
+  <p>First section ends here.</p>
+  <hr>
+  <p>Second section begins here.</p>
+
+  <hr>
+
+
+  <!-- ============================================================
+       3. INLINE TEXT SEMANTICS
+  ============================================================ -->
+  <h2>3. Inline Text Semantics</h2>
+
+  <!-- b and strong -->
+  <h3>b and strong</h3>
+  <p><b>b — Bold, purely visual. No added meaning.</b></p>
+  <p><strong>strong — Bold because this content is important. Screen readers may announce the importance.</strong></p>
+  <p>Comparison: <b>visually bold</b> vs <strong>semantically important</strong> — they look the same.</p>
+
+  <!-- i and em -->
+  <h3>i and em</h3>
+  <p><i>i — Italic, purely visual. For technical terms, foreign phrases, thoughts.</i></p>
+  <p><em>em — Italic because this word is stressed. "I never said she stole the money" vs "I never said <em>she</em>
+      stole the money."</em></p>
+
+  <!-- u -->
+  <h3>u</h3>
+  <p><u>u — Underlined text. Use carefully — it looks like a hyperlink.</u></p>
+  <p>Example: the word <u>colour</u> is spelled differently in British English.</p>
+
+  <!-- s -->
+  <h3>s</h3>
+  <p><s>s — Strikethrough. No longer accurate or relevant.</s></p>
+  <p>Was: <s>$149.99</s> Now: <strong>$89.99</strong></p>
+  <p>Meeting on <s>Tuesday</s> Wednesday at 3pm.</p>
+
+  <!-- mark -->
+  <h3>mark</h3>
+  <p><mark>mark — Highlighted text, like a search result match.</mark></p>
+  <p>Search results for "semantic": Learning <mark>semantic</mark> HTML makes your pages more accessible. Use
+    <mark>semantic</mark> elements wherever possible.
+  </p>
+
+  <!-- small -->
+  <h3>small</h3>
+  <p><small>small — Fine print. Legal text, copyright, disclaimers.</small></p>
+  <p>Buy now and get free shipping! <small>Offer valid while supplies last. Terms and conditions apply.</small></p>
+
+  <!-- sub and sup -->
+  <h3>sub and sup</h3>
+  <p>sub — Subscript: H<sub>2</sub>O, CO<sub>2</sub>, H<sub>2</sub>SO<sub>4</sub></p>
+  <p>sup — Superscript footnote: This fact needs a source.<sup>1</sup> Another claim.<sup>2</sup></p>
+  <p>sup — Math: Area = πr<sup>2</sup>, E = mc<sup>2</sup></p>
+
+  <!-- del and ins -->
+  <h3>del and ins</h3>
+  <p><del>del — Deleted text. Represents removed content, like in tracked changes.</del></p>
+  <p><ins>ins — Inserted text. Represents added content.</ins></p>
+  <p>The event is on <del>Friday, March 14th</del> <ins>Saturday, March 15th</ins>.</p>
+  <p>Price: <del>$200</del> <ins>$150</ins></p>
+
+  <!-- abbr -->
+  <h3>abbr</h3>
+  <p><abbr title="HyperText Markup Language">HTML</abbr> is the structure of the web.</p>
+  <p><abbr title="Cascading Style Sheets">CSS</abbr> controls the appearance.</p>
+  <p><abbr title="Mozilla Developer Network">MDN</abbr> is the best HTML reference. <abbr
+      title="World Wide Web Consortium">W3C</abbr> sets web standards.</p>
+
+  <!-- dfn -->
+  <h3>dfn</h3>
+  <p><dfn>Semantic HTML</dfn> refers to using elements that carry meaning about the content they contain.</p>
+  <p>A <dfn>void element</dfn> is an HTML element with no closing tag and no content.</p>
+
+  <!-- cite -->
+  <h3>cite</h3>
+  <p>I just finished reading <cite>The Pragmatic Programmer</cite>.</p>
+  <p>The film <cite>Everything Everywhere All at Once</cite> won seven Oscars.</p>
+  <p>According to <cite>MDN Web Docs</cite>, the abbr element represents an abbreviation.</p>
+
+  <!-- q -->
+  <h3>q</h3>
+  <p>She replied, <q>I have no idea what you're talking about.</q></p>
+  <p>The famous quote: <q cite="https://en.wikiquote.org/wiki/Feynman">If you think you understand quantum mechanics,
+      you don't understand quantum mechanics.</q></p>
+
+
+  &squ;
+  &#x25A1;
+
+  <!-- code -->
+  <h3>code</h3>
+  <p>Use the <code>&lt;section&gt;</code> element to group related content.</p>
+  <p>The <code>font-size</code> property controls text size. Set it with <code>font-size: 1.2rem</code>.</p>
+
+  <!-- kbd -->
+  <h3>kbd</h3>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>
+  <p>To open the terminal: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></p>
+  <p>On Mac: <kbd>⌘</kbd> + <kbd>C</kbd> to copy, <kbd>⌘</kbd> + <kbd>V</kbd> to paste.</p>
+
+  <!-- samp -->
+  <h3>samp</h3>
+  <p>The program returned: <samp>Error: file not found (exit code 2)</samp></p>
+  <p>After running the script: <samp>Build successful. 3 files written.</samp></p>
+
+  <!-- var -->
+  <h3>var</h3>
+  <p>The area of a circle is <var>A</var> = π<var>r</var>²</p>
+  <p>Solve for <var>x</var> in: 2<var>x</var> + 5 = 13</p>
+
+  <!-- time -->
+  <h3>time</h3>
+  <p>The event starts on <time datetime="2024-03-15">March 15, 2024</time>.</p>
+  <p>Doors open at <time datetime="18:30">6:30 PM</time>.</p>
+  <p>The project took <time datetime="P3M">three months</time> to complete.</p>
+
+  <!-- data -->
+  <h3>data</h3>
+  <p>Product: <data value="SKU-4821">Wireless Keyboard</data></p>
+  <ul>
+    <li><data value="SKU-4821">Wireless Keyboard</data></li>
+    <li><data value="SKU-3317">USB-C Hub</data></li>
+    <li><data value="SKU-9042">Mechanical Mouse</data></li>
+  </ul>
+
+  <!-- wbr -->
+  <h3>wbr</h3>
+  <p>wbr — A word break opportunity hint for very long strings:</p>
+  <p>https://www.example.com<wbr>/some<wbr>/very<wbr>/deeply<wbr>/nested<wbr>/path<wbr>/to<wbr>/a<wbr>/resource</p>
+
+  <!-- span -->
+  <h3>span</h3>
+  <p>span — Generic inline container. By itself it does nothing visible.</p>
+  <p>Add a <span>pinch of salt</span> and stir gently. (The span has no visible effect without CSS.)</p>
+
+  <!-- bdo and bdi -->
+  <h3>bdo and bdi</h3>
+  <p>bdo — Overrides text direction:</p>
+  <p>Normal: Hello World</p>
+  <p>Reversed: <bdo dir="rtl">Hello World</bdo></p>
+  <p>bdi — Isolates text direction from surrounding content:</p>
+  <p>Top poster: <bdi>مرحبا</bdi> with 142 posts.</p>
+  <p>Runner-up: <bdi>إيان</bdi> with 87 posts.</p>
+
+  <!-- ruby -->
+  <h3>ruby</h3>
+  <p>ruby — Pronunciation guides for East Asian text:</p>
+  <p>
+    <ruby>漢字<rt>かんじ</rt></ruby>
+    &nbsp;&nbsp;
+    <ruby>日本語<rt>にほんご</rt></ruby>
+    &nbsp;&nbsp;
+    <ruby>東京<rt>とうきょう</rt></ruby>
+  </p>
+
+  <!-- br -->
+  <h3>br</h3>
+  <p>br — A line break inside a block:</p>
+  <p>
+    Hassan Al-Rashid<br>
+    123 Main Street<br>
+    Springfield, IL 62701<br>
+    United States
+  </p>
+
+  <hr>
+
+
+  <!-- ============================================================
+       4. SECTIONING & STRUCTURE
+  ============================================================ -->
+  <h2>4. Sectioning &amp; Structure</h2>
+
+  <header>
+    <h3>header — Introductory content for its nearest section or page.</h3>
+    <p>Usually contains a site title, logo, or top-level navigation.</p>
+  </header>
+
+  <nav>
+    <h3>nav — A section of navigation links.</h3>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h3>main — The dominant, unique content of the page. Only one per document.</h3>
+
+    <section>
+      <h4>section — A thematic grouping of content with its own heading.</h4>
+      <p>Use section when the content forms a distinct chapter or topic.</p>
+    </section>
+
+    <article>
+      <h4>article — Self-contained content that could stand on its own.</h4>
+      <p>A blog post, a news story, a forum reply. Could be copy-pasted into another site and still make sense.</p>
+      <time datetime="2024-03-15">March 15, 2024</time>
+    </article>
+
+    <aside>
+      <h4>aside — Tangentially related content.</h4>
+      <p>A sidebar, a pull quote, a related link. Did you know? HTML was invented by Tim Berners-Lee in 1991.</p>
+    </aside>
+  </main>
+
+  <address>
+    <h3>address — Contact information for the author or the nearest article.</h3>
+    Written by <a href="mailto:hello@example.com">Hassan</a><br>
+    San Francisco, CA
+  </address>
+
+  <footer>
+    <h3>footer — Closing content: copyright, links, authorship, related pages.</h3>
+    <p>&copy; 2024 My Website &mdash; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
+  </footer>
+
+  <hr>
+
+
+  <!-- ============================================================
+       5. LISTS
+  ============================================================ -->
+  <h2>5. Lists</h2>
+
+  <!-- ul -->
+  <h3>ul</h3>
+  <p>ul — Unordered list. Order doesn't matter.</p>
+  <ul>
+    <li>Eggs</li>
+    <li>Milk</li>
+    <li>Bread</li>
+  </ul>
+
+  <p>Nested ul:</p>
+  <ul>
+    <li>Dairy
+      <ul>
+        <li>Milk</li>
+        <li>Cheese</li>
+        <li>Yogurt</li>
+      </ul>
+    </li>
+    <li>Vegetables
+      <ul>
+        <li>Onion</li>
+        <li>Carrot</li>
+      </ul>
+    </li>
+    <li>Bread</li>
+  </ul>
+
+  <!-- ol -->
+  <h3>ol</h3>
+  <p>ol — Ordered list. Sequence matters.</p>
+  <ol>
+    <li>Preheat oven to 375°F</li>
+    <li>Mix dry ingredients</li>
+    <li>Add wet ingredients</li>
+    <li>Bake for 30 minutes</li>
+  </ol>
+
+  <p>Nested ol (outline style):</p>
+  <ol>
+    <li>Introduction
+      <ol>
+        <li>Background</li>
+        <li>Problem statement</li>
+      </ol>
+    </li>
+    <li>Methods</li>
+    <li>Results</li>
+    <li>Conclusion</li>
+  </ol>
+
+  <!-- dl -->
+  <h3>dl</h3>
+  <p>dl — Description list. Terms paired with definitions.</p>
+  <dl>
+    <dt>HTML</dt>
+    <dd>HyperText Markup Language — the structure of web pages.</dd>
+
+    <dt>CSS</dt>
+    <dd>Cascading Style Sheets — the appearance of web pages.</dd>
+
+    <dt>JavaScript</dt>
+    <dd>A programming language that adds behaviour to web pages.</dd>
+  </dl>
+
+  <p>dl as FAQ:</p>
+  <dl>
+    <dt>Do I need JavaScript to learn HTML?</dt>
+    <dd>No. HTML and CSS are completely independent of JavaScript.</dd>
+
+    <dt>What editor should I use?</dt>
+    <dd>VS Code is the most popular choice. It's free and has excellent HTML support.</dd>
+  </dl>
+
+  <!-- menu -->
+  <h3>menu</h3>
+  <p>menu — Semantically an unordered list of commands or toolbar items.</p>
+  <menu>
+    <li><button>Bold</button></li>
+    <li><button>Italic</button></li>
+    <li><button>Underline</button></li>
+  </menu>
+
+  <hr>
+
+
+  <!-- ============================================================
+       6. FIGURES
+  ============================================================ -->
+  <h2>6. Figures</h2>
+
+  <!-- figure + figcaption -->
+  <h3>figure and figcaption</h3>
+
+  <figure>
+    <pre>def fibonacci(n):
+    if n &lt;= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)</pre>
+    <figcaption>A recursive Python function. The figcaption describes the figure above.</figcaption>
+  </figure>
+
+  <figure>
+    <blockquote>
+      <p>"Tell me and I forget. Teach me and I remember. Involve me and I learn."</p>
+    </blockquote>
+    <figcaption>— Benjamin Franklin</figcaption>
+  </figure>
+
+  <figure>
+    <pre>
+  /\_/\
+ ( o.o )
+  > ^ <
+    </pre>
+    <figcaption>ASCII art cat. figure + figcaption treat content and caption as one unit.</figcaption>
+  </figure>
+
+  <hr>
+
+
+  <!-- ============================================================
+       7. INTERACTIVE & DISCLOSURE
+  ============================================================ -->
+  <h2>7. Interactive &amp; Disclosure</h2>
+
+  <!-- details and summary -->
+  <h3>details and summary</h3>
+  <p>details / summary — Native disclosure widget. No JavaScript needed. Click to expand.</p>
+
+  <details>
+    <summary>Do I need to know JavaScript to learn HTML?</summary>
+    <p>No. HTML and CSS are completely independent of JavaScript. This course teaches HTML and CSS first — JavaScript is
+      a separate layer that comes later.</p>
+  </details>
+
+  <details>
+    <summary>Who invented HTML?</summary>
+    <p>Tim Berners-Lee invented HTML in 1991 while working at CERN. He also invented the World Wide Web and the HTTP
+      protocol.</p>
+  </details>
+
+  <details open>
+    <summary>This one starts open (the "open" attribute)</summary>
+    <p>Adding the <code>open</code> attribute makes the details element expanded by default.</p>
+  </details>
+
+  <!-- dialog -->
+  <h3>dialog</h3>
+  <p>dialog — A dialog box. Shown here with the <code>open</code> attribute:</p>
+  <dialog>
+    <p>This is a dialog element. Normally it's hidden until opened with JavaScript.</p>
+    <button>Close</button>
+  </dialog>
+
+  <hr>
+
+
+  <!-- ============================================================
+       8. FORM-ADJACENT
+  ============================================================ -->
+  <h2>8. Form-Adjacent</h2>
+
+  <!-- progress -->
+  <h3>progress</h3>
+  <p>progress — A progress bar.</p>
+  <p>Downloading: <progress value="100" max="100">70%</progress></p>
+  <p>Indeterminate (no value attribute): <progress></progress></p>
+
+  <!-- meter -->
+  <h3>meter</h3>
+  <p>meter — A scalar measurement within a known range.</p>
+  <p>Battery: <meter value="0.8" min="0" max="1" low="0.2" high="0.7" optimum="1">80%</meter> 80%</p>
+  <p>Disk usage: <meter value="0.9" min="0" max="1" low="0.5" high="0.8" optimum="0">90%</meter> 90% (danger zone)</p>
+  <p>Score: <meter value="72" min="0" max="100" low="40" high="70" optimum="100">72</meter> 72/100</p>
+
+  <hr>
+
+
+  <!-- ============================================================
+       9. HTML ENTITIES
+  ============================================================ -->
+  <h2>9. HTML Entities</h2>
+
+  <p>Entities let you display characters that would otherwise be interpreted as HTML or that aren't on a keyboard.</p>
+
+  <!-- Reserved characters -->
+  <h3>Reserved characters</h3>
+  <ul>
+    <li><code>&amp;lt;</code> → &lt; (less-than, starts an HTML tag)</li>
+    <li><code>&amp;gt;</code> → &gt; (greater-than, ends an HTML tag)</li>
+    <li><code>&amp;amp;</code> → &amp; (ampersand, starts an entity)</li>
+    <li><code>&amp;quot;</code> → &quot; (double quote)</li>
+    <li><code>&amp;apos;</code> → &apos; (apostrophe / single quote)</li>
+  </ul>
+
+
+
+  <!-- Typography -->
+  <h3>Typography</h3>
+  <ul>
+    <li><code>&amp;nbsp;</code> → non-breaking space (prevents line break)</li>
+    <li><code>&amp;mdash;</code> → &mdash; (em dash — used in sentences)</li>
+    <li><code>&amp;ndash;</code> → &ndash; (en dash – used in ranges)</li>
+    <li><code>&amp;laquo;</code> → &laquo; (left double angle quote)</li>
+    <li><code>&amp;raquo;</code> → &raquo; (right double angle quote)</li>
+    <li><code>&amp;lsquo;</code> → &lsquo; (left single quote)</li>
+    <li><code>&amp;rsquo;</code> → &rsquo; (right single quote — also an apostrophe)</li>
+    <li><code>&amp;ldquo;</code> → &ldquo; (left double quote)</li>
+    <li><code>&amp;rdquo;</code> → &rdquo; (right double quote)</li>
+    <li><code>&amp;hellip;</code> → &hellip; (ellipsis)</li>
+  </ul>
+
+  <!-- Symbols -->
+  <h3>Symbols</h3>
+  <ul>
+    <li><code>&amp;copy;</code> → &copy; (copyright)</li>
+    <li><code>&amp;reg;</code> → &reg; (registered trademark)</li>
+    <li><code>&amp;trade;</code> → &trade; (trademark)</li>
+    <li><code>&amp;deg;</code> → &deg; (degree: 100&deg;C)</li>
+    <li><code>&amp;plusmn;</code> → &plusmn; (plus-minus: &plusmn;5)</li>
+    <li><code>&amp;times;</code> → &times; (multiplication: 3 &times; 4)</li>
+    <li><code>&amp;divide;</code> → &divide; (division: 12 &divide; 4)</li>
+    <li><code>&amp;frac12;</code> → &frac12; (one half)</li>
+    <li><code>&amp;euro;</code> → &euro; (euro sign)</li>
+    <li><code>&amp;pound;</code> → &pound; (pound sign)</li>
+    <li><code>&amp;yen;</code> → &yen; (yen sign)</li>
+    <li><code>&amp;rarr;</code> → &rarr; (right arrow)</li>
+    <li><code>&amp;larr;</code> → &larr; (left arrow)</li>
+    <li><code>&amp;uarr;</code> → &uarr; (up arrow)</li>
+    <li><code>&amp;darr;</code> → &darr; (down arrow)</li>
+    <li><code>&amp;harr;</code> → &harr; (left-right arrow)</li>
+    <li><code>&amp;infin;</code> → &infin; (infinity)</li>
+    <li><code>&amp;middot;</code> → &middot; (middle dot)</li>
+    <li><code>&amp;bull;</code> → &bull; (bullet)</li>
+    <li><code>&amp;star;</code> → &#9733; (black star)</li>
+  </ul>
+
+  <!-- Unicode hex -->
+  <h3>Unicode via hex code</h3>
+  <ul>
+    <li><code>&amp;#x1F600;</code> → &#x1F600; (grinning face)</li>
+    <li><code>&amp;#x1F525;</code> → &#x1F525; (fire)</li>
+    <li><code>&amp;#x2713;</code> → &#x2713; (check mark)</li>
+    <li><code>&amp;#x2715;</code> → &#x2715; (cross mark)</li>
+    <li><code>&amp;#x1F504;</code> → &#x1F504; (reload / cycle)</li>
+    <li><code>&amp;#x1F4BB;</code> → &#x1F4BB; (laptop)</li>
+    <li><code>&amp;#x2665;</code> → &#x2665; (heart suit)</li>
+    <li><code>&amp;#x263A;</code> → &#x263A; (smiley face)</li>
+  </ul>
+
+  <!-- Entities in running text -->
+  <h3>Entities in running text</h3>
+  <p>The company was founded in Paris &mdash; specifically, in the 9<sup>th</sup> arrondissement &mdash; by two
+    engineers with &lt;20 years of combined experience.</p>
+  <p>&ldquo;I&rsquo;ll be there at 7&ndash;8pm,&rdquo; she said. &ldquo;That&rsquo;s &plusmn;10 minutes either
+    way.&rdquo;</p>
+  <p>&copy; 2024 Example Corp&trade; &middot; All rights reserved &middot; Prices shown in &euro;</p>
+
+  <hr>
+
+
+</body>
+
+</html>

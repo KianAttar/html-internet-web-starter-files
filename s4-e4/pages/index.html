@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absolute vs. Relative Paths</title>
+    <style>
+        ul {
+            list-style-type: "❌ ";
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Full URLs (To a local Server!)</h2>
+    <ul>
+        <li>Running webpage as a file</li>
+        <li>Running on different port/protocol/domain</li>
+    </ul>
+    <img src="http://localhost:5500/s4-e3/assets/images/cat.jpg" alt="If you can see this, then the path is broken..."
+        height="150">
+
+    <h2>Full URLs (To a deployed Server!) </h2>
+    <img src="https://moonlit-salamander-3b546d.netlify.app:443/assets/images/cat.jpg"
+        alt="If you can see this, then the path is broken..." height="150">
+
+    <h2>Absolute Paths (Web Context)</h2>
+    <img src="/s4-e3/assets/images/cat.jpg" alt="If you can see this, then the path is broken..." height="150">
+    <ul>
+        <li>Running webpage as a file</li>
+        <li>Assumes you know the path all the way from the server root</li>
+    </ul>
+
+    <h2>Absolute Paths (Local file://)</h2>
+    <img src="file://" alt="If you can see this, then the path is broken..." height="150">
+    <ul>
+        <li>Running as local server</li>
+    </ul>
+
+    <h2>Relative Paths (Web Context & Local)</h2>
+    <img src="../assets/images/cat.jpg" alt="If you can see this, then the path is broken..." height="150">
+
+</body>
+
+</html>
