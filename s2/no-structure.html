@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Blog - Unstructured</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      color: #222;
+    }
+
+    .top {
+      background: #1a1a1a;
+      color: white;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top a {
+      color: white;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    .wrapper {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 32px;
+    }
+
+    .post {
+      margin-bottom: 32px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 32px;
+    }
+
+    .post h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .post p {
+      line-height: 1.7;
+      color: #444;
+      font-size: 15px;
+    }
+
+    .post .meta {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .side-box {
+      background: #f5f5f5;
+      padding: 16px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+    }
+
+    .side-box h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    .side-box ul {
+      list-style: none;
+    }
+
+    .side-box ul li {
+      padding: 4px 0;
+      font-size: 14px;
+      color: #444;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .bottom {
+      background: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top">
+    <div style="font-size: 20px; font-weight: bold;">The Daily Read</div>
+    <div>
+      <a href="#">Home</a>
+      <a href="#">Articles</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div>
+      <div class="post">
+        <div class="meta">June 5, 2026 · Kian A.</div>
+        <h2>How the Internet Actually Works</h2>
+        <p>Most people imagine the internet as something floating in the air, an invisible cloud of data. But the
+          reality is far more physical. Thousands of miles of cables run under the ocean floor, connecting continents
+          together. Your request to load a webpage travels through fiber optic cables at the speed of light.</p>
+      </div>
+
+      <div class="post">
+        <div class="meta">June 3, 2026 · Kian A.</div>
+        <h2>What is an IP Address?</h2>
+        <p>Every device connected to the internet has a unique address called an IP address. It works like a home
+          address for your computer, allowing other machines to find it and send information to it. Without IP
+          addresses, routing data across millions of connected machines would be impossible.</p>
+      </div>
+
+      <div class="post">
+        <div class="meta">June 1, 2026 · Kian A.</div>
+        <h2>Understanding HTTP Requests</h2>
+        <p>Every time you visit a website, your browser sends an HTTP request to a server. That server responds with the
+          content you asked for. This simple pattern — request and response — is the foundation of everything you do on
+          the web, from loading a page to submitting a form.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="side-box">
+        <h3>Recent Posts</h3>
+        <ul>
+          <li>How DNS Works</li>
+          <li>What is a Port?</li>
+          <li>HTTP vs HTTPS</li>
+          <li>What is a Server?</li>
+        </ul>
+      </div>
+      <div class="side-box">
+        <h3>Topics</h3>
+        <ul>
+          <li>Networking</li>
+          <li>HTML & CSS</li>
+          <li>Web Basics</li>
+          <li>How Browsers Work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    &copy; 2026 The Daily Read · All rights reserved
+  </div>
+
+</body>
+
+</html>
